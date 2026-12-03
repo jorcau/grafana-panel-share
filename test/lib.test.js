@@ -1,6 +1,6 @@
 const test = require('node:test');
 const assert = require('node:assert');
-const { resolveTime, buildSharePath, isAllowedOrigin, matchesShortcut, formatShortcut, DEFAULT_SHORTCUT } = require('../lib.js');
+const { formatShareText, resolveTime, buildSharePath, isAllowedOrigin, matchesShortcut, formatShortcut, DEFAULT_SHORTCUT } = require('../lib.js');
 
 const now = new Date(2026, 11, 3, 14, 30, 45, 500);
 
@@ -56,4 +56,11 @@ test('matches and formats the shortcut', () => {
   assert.equal(matchesShortcut({ ...press, altKey: true }, DEFAULT_SHORTCUT), false);
   assert.equal(matchesShortcut({ ...press, code: 'KeyS' }, DEFAULT_SHORTCUT), false);
   assert.equal(formatShortcut(DEFAULT_SHORTCUT), 'Cmd+C');
+});
+
+test('formats the copied text', () => {
+  const url = 'https://grafana.example.com/goto/abc';
+  assert.equal(formatShareText(url, 'Dash / CPU', 'plain'), `Dash / CPU: ${url}`);
+  assert.equal(formatShareText(url, 'Dash / CPU [5m]', 'markup'), `[Dash / CPU (5m)](${url})`);
+  assert.equal(formatShareText(url, '', 'markup'), url);
 });

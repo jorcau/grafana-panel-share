@@ -16,6 +16,13 @@
       <label for="shortcut">Shortcut (click and press the keys)</label><br />
       <input id="shortcut" readonly />
     </p>
+    <p>
+      <label for="format">Link format</label><br />
+      <select id="format">
+        <option value="plain">Title: link</option>
+        <option value="markup">[Title](link), needs Slack "Format messages with markup"</option>
+      </select>
+    </p>
     <button id="save">Save</button><span id="status"></span>
     <script src="lib.js"></script>
     <script src="options.js"></script>

@@ -94,7 +94,7 @@
         'image/png': screenshot(visibleRect(panel)),
         // Plain text only: Slack drops the text when a text/html flavor comes with the image
         'text/plain': link.then(
-          (url) => new Blob([label ? `${label}: ${url}` : url], { type: 'text/plain' })
+          (url) => new Blob([formatShareText(url, label, linkFormat)], { type: 'text/plain' })
         ),
       }),
     ]);
@@ -118,10 +118,14 @@
     share(panel).catch((err) => toast(`Panel share failed: ${err.message}`, true));
   }
 
-  const { DEFAULT_URLS, DEFAULT_SHORTCUT, isAllowedOrigin, matchesShortcut } = GrafanaPanelShare;
+  const { DEFAULT_URLS, DEFAULT_SHORTCUT, isAllowedOrigin, matchesShortcut, formatShareText } =
+    GrafanaPanelShare;
+  const defaults = { grafanaUrls: DEFAULT_URLS, shortcut: DEFAULT_SHORTCUT, linkFormat: 'plain' };
   let shortcut = DEFAULT_SHORTCUT;
-  chrome.storage.sync.get({ grafanaUrls: DEFAULT_URLS, shortcut: DEFAULT_SHORTCUT }).then((cfg) => {
+  let linkFormat = defaults.linkFormat;
+  chrome.storage.sync.get(defaults).then((cfg) => {
     shortcut = cfg.shortcut;
+    linkFormat = cfg.linkFormat;
     if (isAllowedOrigin(cfg.grafanaUrls, location.origin)) {
       window.addEventListener('keydown', onKeydown, true);
     }

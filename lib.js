@@ -84,7 +84,15 @@
     return [...MODIFIERS.filter(([k]) => sc[k]).map(([, label]) => label), key].join('+');
   }
 
+  // "markup" targets the Slack preference "Format messages with markup"
+  function formatShareText(url, label, format) {
+    if (!label) return url;
+    if (format === 'markup') return `[${label.replace(/\[/g, '(').replace(/\]/g, ')')}](${url})`;
+    return `${label}: ${url}`;
+  }
+
   const api = {
+    formatShareText,
     resolveTime,
     buildSharePath,
     isAllowedOrigin,
