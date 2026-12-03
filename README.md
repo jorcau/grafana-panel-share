@@ -16,7 +16,7 @@ The link is created through the Grafana short URL API, opens the panel in view m
 ## Configuration
 
 Grafana URLs are set in the extension options (Details, Extension options), one per line.
-Default: `https://grafana.example.com`. Reload the Grafana tabs after a change.
+Default: `http://localhost:3000`. Reload the Grafana tabs after a change.
 
 ## Tests
 

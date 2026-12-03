@@ -59,7 +59,7 @@
     return { base, path: pathname.slice(base.length + 1) + (qs ? `?${qs}` : '') };
   }
 
-  const DEFAULT_URLS = ['https://grafana.example.com'];
+  const DEFAULT_URLS = ['http://localhost:3000'];
 
   function isAllowedOrigin(urls, origin) {
     return urls.some((u) => {
