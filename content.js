@@ -92,9 +92,9 @@
     await navigator.clipboard.write([
       new ClipboardItem({
         'image/png': screenshot(visibleRect(panel)),
-        'text/plain': link.then((url) => new Blob([url], { type: 'text/plain' })),
-        'text/html': link.then(
-          (url) => new Blob([GrafanaPanelShare.linkHtml(url, label)], { type: 'text/html' })
+        // Plain text only: Slack drops the text when a text/html flavor comes with the image
+        'text/plain': link.then(
+          (url) => new Blob([label ? `${label}: ${url}` : url], { type: 'text/plain' })
         ),
       }),
     ]);
