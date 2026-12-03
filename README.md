@@ -8,8 +8,9 @@ The link is created through the Grafana short URL API, opens the panel in view m
 
 ## Install
 
-1. Open `chrome://extensions` and enable Developer mode
-2. Load unpacked, select this folder
+1. Download the zip of the [latest release](https://github.com/jorcau/grafana-panel-share/releases/latest) and unzip it
+2. Open `chrome://extensions` and enable Developer mode
+3. Load unpacked, select the unzipped folder
 
 ## Configuration
 
@@ -27,3 +28,11 @@ the short URL request sent to the Grafana instance being viewed.
 
     make test   # unit tests
     make zip    # Chrome Web Store package in dist/
+
+## Release
+
+Bump `version` in `manifest.json`, commit, then push a matching tag:
+
+    git tag v0.2.0 && git push origin v0.2.0
+
+The release workflow runs the tests, builds the zip and publishes a GitHub release with it.
