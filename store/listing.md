@@ -53,7 +53,7 @@ The purpose of the extension is to place the panel screenshot and its link in th
 ## Assets to provide
 
 - Store icon: icons/icon128.png
-- At least one screenshot, 1280x800 or 640x400 (for example a dashboard with the confirmation toast, and the resulting Slack message). Hide any internal data first.
+- Screenshot: store/screenshot-1280x800.jpg
 
 ## Distribution
 
