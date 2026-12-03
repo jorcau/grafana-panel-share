@@ -13,9 +13,8 @@ chrome.storage.sync.get({ grafanaUrls: DEFAULT_URLS, shortcut: DEFAULT_SHORTCUT 
 shortcutField.addEventListener('keydown', (e) => {
   if (e.key === 'Tab') return;
   e.preventDefault();
-  // Wait for a real key, and require a modifier so typing in Grafana is not hijacked
+  // Wait for a real key
   if (['Alt', 'Shift', 'Control', 'Meta'].includes(e.key)) return;
-  if (!e.altKey && !e.ctrlKey && !e.metaKey) return;
   shortcut = {
     code: e.code,
     altKey: e.altKey,

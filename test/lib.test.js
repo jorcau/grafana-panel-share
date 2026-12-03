@@ -51,9 +51,9 @@ test('matches configured grafana origins', () => {
 });
 
 test('matches and formats the shortcut', () => {
-  const press = { code: 'KeyG', altKey: true, shiftKey: true, ctrlKey: false, metaKey: false };
+  const press = { code: 'KeyC', altKey: true, shiftKey: false, ctrlKey: false, metaKey: false };
   assert.equal(matchesShortcut(press, DEFAULT_SHORTCUT), true);
   assert.equal(matchesShortcut({ ...press, metaKey: true }, DEFAULT_SHORTCUT), false);
   assert.equal(matchesShortcut({ ...press, code: 'KeyS' }, DEFAULT_SHORTCUT), false);
-  assert.equal(formatShortcut(DEFAULT_SHORTCUT), 'Alt+Shift+G');
+  assert.equal(formatShortcut(DEFAULT_SHORTCUT), 'Alt+C');
 });

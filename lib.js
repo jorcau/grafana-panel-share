@@ -72,7 +72,7 @@
   }
 
   // Matched on the physical key (code) since Alt changes the character on macOS
-  const DEFAULT_SHORTCUT = { code: 'KeyG', altKey: true, shiftKey: true, ctrlKey: false, metaKey: false };
+  const DEFAULT_SHORTCUT = { code: 'KeyC', altKey: true, shiftKey: false, ctrlKey: false, metaKey: false };
   const MODIFIERS = [['ctrlKey', 'Ctrl'], ['altKey', 'Alt'], ['shiftKey', 'Shift'], ['metaKey', 'Cmd']];
 
   function matchesShortcut(e, sc) {

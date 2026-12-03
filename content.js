@@ -88,6 +88,9 @@
 
   function onKeydown(e) {
     if (!matchesShortcut(e, shortcut) || e.repeat) return;
+    // A shortcut without modifier must not fire while typing in a field
+    const bare = !shortcut.altKey && !shortcut.ctrlKey && !shortcut.metaKey;
+    if (bare && e.target.closest?.('input, textarea, select, [contenteditable]')) return;
     const hovered = [...document.querySelectorAll(':hover')].pop();
     const panel = hovered?.closest(PANEL_SELECTOR);
     if (!panel) return;
