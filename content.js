@@ -59,7 +59,9 @@
   async function shortLink(key) {
     const { base, path } = GrafanaPanelShare.buildSharePath(location.pathname, location.search, key);
     try {
-      const res = await fetch(`${base}/api/short-urls`, {
+      // Firefox: the page fetch keeps the page Origin header, which Grafana checks
+      const pageFetch = globalThis.content?.fetch ?? fetch;
+      const res = await pageFetch(`${location.origin}${base}/api/short-urls`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ path }),
@@ -90,18 +92,18 @@
   async function share(panel) {
     toastEl?.remove();
     const { linkFormat } = await chrome.storage.sync.get({ linkFormat: 'plain' });
-    const link = shortLink(panelKey(panel));
     const label = shareLabel(panel);
+    // Blobs are resolved first: Firefox does not accept promises in ClipboardItem
+    const [image, url] = await Promise.all([
+      screenshot(visibleRect(panel)),
+      shortLink(panelKey(panel)),
+    ]);
+    const text = GrafanaPanelShare.formatShareText(url, label, linkFormat);
     await navigator.clipboard.write([
       new ClipboardItem({
-        'image/png': screenshot(visibleRect(panel)),
+        'image/png': image,
         // Plain text only: Slack drops the text when a text/html flavor comes with the image
-        'text/plain': link.then(
-          (url) =>
-            new Blob([GrafanaPanelShare.formatShareText(url, label, linkFormat)], {
-              type: 'text/plain',
-            })
-        ),
+        'text/plain': new Blob([text], { type: 'text/plain' }),
       }),
     ]);
     toast('Screenshot and link copied');

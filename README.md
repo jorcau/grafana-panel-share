@@ -1,6 +1,6 @@
 # Panel Share for Grafana
 
-Chrome extension: hover a Grafana panel, press `Alt+C` (`Option+C` on macOS), paste in Slack.
+Chrome and Firefox extension: hover a Grafana panel, press `Alt+C` (`Option+C` on macOS), paste in Slack.
 
 One press copies a screenshot of the panel together with its short link, Slack pastes both.
 
@@ -10,15 +10,29 @@ The link is created through the Grafana short URL API, opens the panel in view m
 
 ## Install
 
-1. Download the zip of the [latest release](https://github.com/jorcau/grafana-panel-share/releases/latest) and unzip it
+Download the zip for your browser from the
+[latest release](https://github.com/jorcau/grafana-panel-share/releases/latest).
+
+Chrome:
+
+1. Unzip `panel-share-chrome-*.zip`
 2. Open `chrome://extensions` and enable Developer mode
 3. Load unpacked, select the unzipped folder
+
+Firefox (127 or later):
+
+1. Open `about:debugging#/runtime/this-firefox`
+2. Load Temporary Add-on, select `panel-share-firefox-*.zip`
+
+A temporary add-on is removed when Firefox restarts. A permanent install needs a build signed
+by addons.mozilla.org.
 
 ## Configuration
 
 No setup needed: there is no Grafana URL to configure, it works on any Grafana instance.
 
-- Shortcut: `chrome://extensions/shortcuts`
+- Shortcut: `chrome://extensions/shortcuts`, or in Firefox `about:addons`, gear icon,
+  Manage Extension Shortcuts
 - Link format: extension options. `[Title](link)` renders as a titled link when the Slack
   preference "Format messages with markup" is enabled.
 
@@ -31,7 +45,7 @@ the short URL request sent to the Grafana instance being viewed.
 ## Development
 
     make test   # unit tests
-    make zip    # Chrome Web Store package in dist/
+    make zip    # Chrome and Firefox packages in dist/
 
 ## Release
 

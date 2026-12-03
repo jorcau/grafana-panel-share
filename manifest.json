@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Panel Share for Grafana",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Copy a screenshot and a short link of the hovered Grafana panel with one shortcut, ready to paste in Slack.",
   "permissions": [
     "activeTab",
