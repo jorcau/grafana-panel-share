@@ -2,8 +2,7 @@
 
 Chrome extension: hover a Grafana panel, press `Alt+Shift+G`, paste in Slack.
 
-- First press copies a screenshot of the panel (the short link is attached as plain text).
-- Second press on the same panel within 15s copies the short link only.
+One press copies a screenshot of the panel together with its short link, Slack pastes both.
 
 The link is created through the Grafana short URL API, opens the panel in view mode and freezes the time range.
 

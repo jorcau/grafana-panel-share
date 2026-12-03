@@ -5,9 +5,7 @@
     '[data-viz-panel-key]',
     '[data-panelid]',
   ].join(',');
-  const LINK_ONLY_WINDOW_MS = 15000;
 
-  let last = null;
   let toastEl = null;
   let toastTimer = null;
 
@@ -75,12 +73,6 @@
   }
 
   async function share(panel) {
-    if (last && last.panel === panel && Date.now() - last.at < LINK_ONLY_WINDOW_MS) {
-      await navigator.clipboard.writeText(last.url);
-      last = null;
-      toast('Link copied');
-      return;
-    }
     toastEl?.remove();
     const link = shortLink(panelKey(panel));
     // Promises are passed to ClipboardItem so the write starts inside the key event,
@@ -91,8 +83,7 @@
         'text/plain': link.then((url) => new Blob([url], { type: 'text/plain' })),
       }),
     ]);
-    last = { panel, url: await link, at: Date.now() };
-    toast('Screenshot copied. Press again to copy the link.');
+    toast('Screenshot and link copied');
   }
 
   function onKeydown(e) {
