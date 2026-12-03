@@ -1,8 +1,6 @@
 Hover a Grafana panel, press one shortcut, paste the screenshot and its short link in Slack.
 
-![Panel copied from a Grafana dashboard](https://raw.githubusercontent.com/jorcau/grafana-panel-share/main/store/screenshot-1280x800.jpg)
-
-![Result pasted in Slack](https://raw.githubusercontent.com/jorcau/grafana-panel-share/main/store/screenshot-slack-1280x800.jpg)
+<img src="https://raw.githubusercontent.com/jorcau/grafana-panel-share/main/store/screenshot-1280x800.jpg" alt="Panel copied from a Grafana dashboard" width="400"> <img src="https://raw.githubusercontent.com/jorcau/grafana-panel-share/main/store/screenshot-slack-1280x800.jpg" alt="Result pasted in Slack" width="400">
 
 ## Install
 

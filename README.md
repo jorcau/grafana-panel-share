@@ -4,9 +4,7 @@ Chrome extension: hover a Grafana panel, press `Alt+C` (`Option+C` on macOS), pa
 
 One press copies a screenshot of the panel together with its short link, Slack pastes both.
 
-![Panel copied from a Grafana dashboard](store/screenshot-1280x800.jpg)
-
-![Result pasted in Slack](store/screenshot-slack-1280x800.jpg)
+<img src="store/screenshot-1280x800.jpg" alt="Panel copied from a Grafana dashboard" width="400"> <img src="store/screenshot-slack-1280x800.jpg" alt="Result pasted in Slack" width="400">
 
 The link is created through the Grafana short URL API, opens the panel in view mode and freezes the time range.
 
