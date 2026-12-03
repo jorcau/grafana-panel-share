@@ -54,3 +54,7 @@ Bump `version` in `manifest.json`, commit, then push a matching tag:
     git tag v0.2.0 && git push origin v0.2.0
 
 The release workflow runs the tests, builds the zip and publishes a GitHub release with it.
+
+## License
+
+[MIT](LICENSE)
