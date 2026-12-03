@@ -13,6 +13,11 @@ The link is created through the Grafana short URL API, opens the panel in view m
 2. Load unpacked, select this folder
 3. Reload the Grafana tabs that were already open
 
+## Configuration
+
+Grafana URLs are set in the extension options (Details, Extension options), one per line.
+Default: `https://grafana.example.com`. Reload the Grafana tabs after a change.
+
 ## Tests
 
     node --test

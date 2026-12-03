@@ -99,17 +99,20 @@
     toast('Screenshot copied. Press again to copy the link.');
   }
 
-  window.addEventListener(
-    'keydown',
-    (e) => {
-      if (!isShortcut(e) || e.repeat) return;
-      const hovered = [...document.querySelectorAll(':hover')].pop();
-      const panel = hovered?.closest(PANEL_SELECTOR);
-      if (!panel) return;
-      e.preventDefault();
-      e.stopPropagation();
-      share(panel).catch((err) => toast(`Panel share failed: ${err.message}`, true));
-    },
-    true
-  );
+  function onKeydown(e) {
+    if (!isShortcut(e) || e.repeat) return;
+    const hovered = [...document.querySelectorAll(':hover')].pop();
+    const panel = hovered?.closest(PANEL_SELECTOR);
+    if (!panel) return;
+    e.preventDefault();
+    e.stopPropagation();
+    share(panel).catch((err) => toast(`Panel share failed: ${err.message}`, true));
+  }
+
+  const { DEFAULT_URLS, isAllowedOrigin } = GrafanaPanelShare;
+  chrome.storage.sync.get({ grafanaUrls: DEFAULT_URLS }).then(({ grafanaUrls }) => {
+    if (isAllowedOrigin(grafanaUrls, location.origin)) {
+      window.addEventListener('keydown', onKeydown, true);
+    }
+  });
 })();

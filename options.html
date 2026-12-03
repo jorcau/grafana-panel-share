@@ -1,0 +1,19 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      body { font: 13px system-ui, sans-serif; padding: 12px; min-width: 360px; }
+      textarea { width: 100%; height: 90px; box-sizing: border-box; font: 12px monospace; }
+      button { margin-top: 8px; }
+      #status { margin-left: 8px; }
+    </style>
+  </head>
+  <body>
+    <label for="urls">Grafana URLs (one per line)</label>
+    <textarea id="urls" spellcheck="false"></textarea>
+    <button id="save">Save</button><span id="status"></span>
+    <script src="lib.js"></script>
+    <script src="options.js"></script>
+  </body>
+</html>

@@ -59,7 +59,19 @@
     return { base, path: pathname.slice(base.length + 1) + (qs ? `?${qs}` : '') };
   }
 
-  const api = { resolveTime, buildSharePath };
+  const DEFAULT_URLS = ['https://grafana.example.com'];
+
+  function isAllowedOrigin(urls, origin) {
+    return urls.some((u) => {
+      try {
+        return new URL(u).origin === origin;
+      } catch {
+        return false;
+      }
+    });
+  }
+
+  const api = { resolveTime, buildSharePath, isAllowedOrigin, DEFAULT_URLS };
   if (typeof module !== 'undefined') module.exports = api;
   else globalThis.GrafanaPanelShare = api;
 })();

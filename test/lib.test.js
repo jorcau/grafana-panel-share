@@ -1,6 +1,6 @@
 const test = require('node:test');
 const assert = require('node:assert');
-const { resolveTime, buildSharePath } = require('../lib.js');
+const { resolveTime, buildSharePath, isAllowedOrigin } = require('../lib.js');
 
 const now = new Date(2026, 11, 3, 14, 30, 45, 500);
 
@@ -42,4 +42,10 @@ test('handles a sub path and missing params', () => {
     base: '/grafana',
     path: 'd/abc/my-dash',
   });
+});
+
+test('matches configured grafana origins', () => {
+  const urls = ['https://grafana.example.com/', 'not a url'];
+  assert.equal(isAllowedOrigin(urls, 'https://grafana.example.com'), true);
+  assert.equal(isAllowedOrigin(urls, 'https://other.grafana.net'), false);
 });
