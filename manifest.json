@@ -1,0 +1,16 @@
+{
+  "manifest_version": 3,
+  "name": "Grafana Panel Share",
+  "version": "0.1.0",
+  "description": "Copy a screenshot and a short link of the hovered Grafana panel with one shortcut.",
+  "permissions": ["clipboardWrite"],
+  "host_permissions": ["<all_urls>"],
+  "background": { "service_worker": "background.js" },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["lib.js", "content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
