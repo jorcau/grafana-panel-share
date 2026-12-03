@@ -88,9 +88,13 @@
 
   function onKeydown(e) {
     if (!matchesShortcut(e, shortcut) || e.repeat) return;
+    const editable = e.target.closest?.('input, textarea, select, [contenteditable]');
     // A shortcut without modifier must not fire while typing in a field
     const bare = !shortcut.altKey && !shortcut.ctrlKey && !shortcut.metaKey;
-    if (bare && e.target.closest?.('input, textarea, select, [contenteditable]')) return;
+    if (bare && editable) return;
+    // When the shortcut is the native copy, keep it working for selected text
+    const isCopy = shortcut.code === 'KeyC' && (shortcut.metaKey || shortcut.ctrlKey);
+    if (isCopy && (editable || String(window.getSelection()))) return;
     const hovered = [...document.querySelectorAll(':hover')].pop();
     const panel = hovered?.closest(PANEL_SELECTOR);
     if (!panel) return;
