@@ -59,31 +59,6 @@
     return { base, path: pathname.slice(base.length + 1) + (qs ? `?${qs}` : '') };
   }
 
-  const DEFAULT_URLS = ['http://localhost:3000'];
-
-  function isAllowedOrigin(urls, origin) {
-    return urls.some((u) => {
-      try {
-        return new URL(u).origin === origin;
-      } catch {
-        return false;
-      }
-    });
-  }
-
-  // Matched on the physical key (code) since Alt changes the character on macOS
-  const DEFAULT_SHORTCUT = { code: 'KeyC', altKey: false, shiftKey: false, ctrlKey: false, metaKey: true };
-  const MODIFIERS = [['ctrlKey', 'Ctrl'], ['altKey', 'Alt'], ['shiftKey', 'Shift'], ['metaKey', 'Cmd']];
-
-  function matchesShortcut(e, sc) {
-    return e.code === sc.code && MODIFIERS.every(([k]) => Boolean(e[k]) === Boolean(sc[k]));
-  }
-
-  function formatShortcut(sc) {
-    const key = sc.code.replace(/^(Key|Digit)/, '');
-    return [...MODIFIERS.filter(([k]) => sc[k]).map(([, label]) => label), key].join('+');
-  }
-
   // "markup" targets the Slack preference "Format messages with markup"
   function formatShareText(url, label, format) {
     if (!label) return url;
@@ -91,16 +66,7 @@
     return `${label}: ${url}`;
   }
 
-  const api = {
-    formatShareText,
-    resolveTime,
-    buildSharePath,
-    isAllowedOrigin,
-    matchesShortcut,
-    formatShortcut,
-    DEFAULT_URLS,
-    DEFAULT_SHORTCUT,
-  };
+  const api = { resolveTime, buildSharePath, formatShareText };
   if (typeof module !== 'undefined') module.exports = api;
   else globalThis.GrafanaPanelShare = api;
 })();

@@ -1,3 +1,20 @@
+// The shortcut grants activeTab, which allows both the injection and the capture
+// without any host permission.
+chrome.commands.onCommand.addListener(async (command, tab) => {
+  if (command !== 'share-panel' || !tab?.id) return;
+  try {
+    await chrome.scripting.executeScript({
+      target: { tabId: tab.id },
+      files: ['lib.js', 'content.js'],
+    });
+    await chrome.tabs.sendMessage(tab.id, { type: 'share' });
+  } catch {
+    // Pages where extensions cannot run (chrome://, web store)
+  }
+});
+
+chrome.action.onClicked.addListener(() => chrome.runtime.openOptionsPage());
+
 chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
   if (msg.type !== 'capture') return;
   capture(sender.tab.windowId, msg.rect, msg.viewportWidth).then(

@@ -1,6 +1,6 @@
-# Grafana Panel Share
+# Panel Share for Grafana
 
-Chrome extension: hover a Grafana panel, press `Cmd+C`, paste in Slack.
+Chrome extension: hover a Grafana panel, press `Alt+C` (`Option+C` on macOS), paste in Slack.
 
 One press copies a screenshot of the panel together with its short link, Slack pastes both.
 
@@ -10,15 +10,20 @@ The link is created through the Grafana short URL API, opens the panel in view m
 
 1. Open `chrome://extensions` and enable Developer mode
 2. Load unpacked, select this folder
-3. Reload the Grafana tabs that were already open
 
 ## Configuration
 
-Grafana URLs are set in the extension options (Details, Extension options), one per line.
-Default: `http://localhost:3000`.
-The shortcut is set on the same page (a single key works too).
-With `Cmd+C`, the regular copy still applies when text is selected or a field is focused. Reload the Grafana tabs after a change.
+- Shortcut: `chrome://extensions/shortcuts`
+- Link format: extension options. `[Title](link)` renders as a titled link when the Slack
+  preference "Format messages with markup" is enabled.
 
-## Tests
+## Permissions
 
-    node --test
+No host permission. The shortcut grants temporary access to the current tab (`activeTab`),
+used to read the hovered panel and capture the visible tab. Nothing leaves the browser except
+the short URL request sent to the Grafana instance being viewed.
+
+## Development
+
+    make test   # unit tests
+    make zip    # Chrome Web Store package in dist/

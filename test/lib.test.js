@@ -1,6 +1,6 @@
 const test = require('node:test');
 const assert = require('node:assert');
-const { formatShareText, resolveTime, buildSharePath, isAllowedOrigin, matchesShortcut, formatShortcut, DEFAULT_SHORTCUT } = require('../lib.js');
+const { formatShareText, resolveTime, buildSharePath } = require('../lib.js');
 
 const now = new Date(2026, 11, 3, 14, 30, 45, 500);
 
@@ -42,20 +42,6 @@ test('handles a sub path and missing params', () => {
     base: '/grafana',
     path: 'd/abc/my-dash',
   });
-});
-
-test('matches configured grafana origins', () => {
-  const urls = ['https://grafana.example.com/', 'not a url'];
-  assert.equal(isAllowedOrigin(urls, 'https://grafana.example.com'), true);
-  assert.equal(isAllowedOrigin(urls, 'https://other.grafana.net'), false);
-});
-
-test('matches and formats the shortcut', () => {
-  const press = { code: 'KeyC', altKey: false, shiftKey: false, ctrlKey: false, metaKey: true };
-  assert.equal(matchesShortcut(press, DEFAULT_SHORTCUT), true);
-  assert.equal(matchesShortcut({ ...press, altKey: true }, DEFAULT_SHORTCUT), false);
-  assert.equal(matchesShortcut({ ...press, code: 'KeyS' }, DEFAULT_SHORTCUT), false);
-  assert.equal(formatShortcut(DEFAULT_SHORTCUT), 'Cmd+C');
 });
 
 test('formats the copied text', () => {

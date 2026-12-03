@@ -1,4 +1,8 @@
 (() => {
+  // Injected on every shortcut press, only the first run installs the listener
+  if (globalThis.__panelShareLoaded) return;
+  globalThis.__panelShareLoaded = true;
+
   const PANEL_SELECTOR = [
     'section[data-testid^="data-testid Panel header"]',
     '.panel-container',
@@ -85,49 +89,36 @@
 
   async function share(panel) {
     toastEl?.remove();
+    const { linkFormat } = await chrome.storage.sync.get({ linkFormat: 'plain' });
     const link = shortLink(panelKey(panel));
     const label = shareLabel(panel);
-    // Promises are passed to ClipboardItem so the write starts inside the key event,
-    // while the user activation is still valid.
     await navigator.clipboard.write([
       new ClipboardItem({
         'image/png': screenshot(visibleRect(panel)),
         // Plain text only: Slack drops the text when a text/html flavor comes with the image
         'text/plain': link.then(
-          (url) => new Blob([formatShareText(url, label, linkFormat)], { type: 'text/plain' })
+          (url) =>
+            new Blob([GrafanaPanelShare.formatShareText(url, label, linkFormat)], {
+              type: 'text/plain',
+            })
         ),
       }),
     ]);
     toast('Screenshot and link copied');
   }
 
-  function onKeydown(e) {
-    if (!matchesShortcut(e, shortcut) || e.repeat) return;
-    const editable = e.target.closest?.('input, textarea, select, [contenteditable]');
-    // A shortcut without modifier must not fire while typing in a field
-    const bare = !shortcut.altKey && !shortcut.ctrlKey && !shortcut.metaKey;
-    if (bare && editable) return;
-    // When the shortcut is the native copy, keep it working for selected text
-    const isCopy = shortcut.code === 'KeyC' && (shortcut.metaKey || shortcut.ctrlKey);
-    if (isCopy && (editable || String(window.getSelection()))) return;
+  chrome.runtime.onMessage.addListener((msg) => {
+    if (msg.type !== 'share') return;
     const hovered = [...document.querySelectorAll(':hover')].pop();
     const panel = hovered?.closest(PANEL_SELECTOR);
-    if (!panel) return;
-    e.preventDefault();
-    e.stopPropagation();
-    share(panel).catch((err) => toast(`Panel share failed: ${err.message}`, true));
-  }
-
-  const { DEFAULT_URLS, DEFAULT_SHORTCUT, isAllowedOrigin, matchesShortcut, formatShareText } =
-    GrafanaPanelShare;
-  const defaults = { grafanaUrls: DEFAULT_URLS, shortcut: DEFAULT_SHORTCUT, linkFormat: 'plain' };
-  let shortcut = DEFAULT_SHORTCUT;
-  let linkFormat = defaults.linkFormat;
-  chrome.storage.sync.get(defaults).then((cfg) => {
-    shortcut = cfg.shortcut;
-    linkFormat = cfg.linkFormat;
-    if (isAllowedOrigin(cfg.grafanaUrls, location.origin)) {
-      window.addEventListener('keydown', onKeydown, true);
+    if (!panel) {
+      toast('Hover a Grafana panel first', true);
+      return;
     }
+    share(panel).catch((err) => {
+      // The clipboard is only writable while the page has focus
+      const hint = err.name === 'NotAllowedError' ? ' Click the page and retry.' : '';
+      toast(`Panel share failed: ${err.message}.${hint}`, true);
+    });
   });
 })();

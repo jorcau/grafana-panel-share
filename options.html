@@ -4,18 +4,11 @@
     <meta charset="utf-8" />
     <style>
       body { font: 13px system-ui, sans-serif; padding: 12px; min-width: 360px; }
-      textarea { width: 100%; height: 90px; box-sizing: border-box; font: 12px monospace; }
       button { margin-top: 8px; }
       #status { margin-left: 8px; }
     </style>
   </head>
   <body>
-    <label for="urls">Grafana URLs (one per line)</label>
-    <textarea id="urls" spellcheck="false"></textarea>
-    <p>
-      <label for="shortcut">Shortcut (click and press the keys)</label><br />
-      <input id="shortcut" readonly />
-    </p>
     <p>
       <label for="format">Link format</label><br />
       <select id="format">
@@ -23,8 +16,8 @@
         <option value="markup">[Title](link), needs Slack "Format messages with markup"</option>
       </select>
     </p>
+    <p>The shortcut is set in <code>chrome://extensions/shortcuts</code>.</p>
     <button id="save">Save</button><span id="status"></span>
-    <script src="lib.js"></script>
     <script src="options.js"></script>
   </body>
 </html>
