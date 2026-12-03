@@ -16,6 +16,8 @@ The link is created through the Grafana short URL API, opens the panel in view m
 
 ## Configuration
 
+No setup needed: there is no Grafana URL to configure, it works on any Grafana instance.
+
 - Shortcut: `chrome://extensions/shortcuts`
 - Link format: extension options. `[Title](link)` renders as a titled link when the Slack
   preference "Format messages with markup" is enabled.

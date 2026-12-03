@@ -9,6 +9,8 @@ Hover a Grafana panel, press one shortcut, paste the screenshot and its short li
 3. Click **Load unpacked** and select the unzipped folder
 4. Hover a Grafana panel, press `Alt+C` (`Option+C` on macOS), paste in Slack
 
+No setup needed: there is no Grafana URL to configure, it works on any Grafana instance.
+
 Keep the unzipped folder in place: Chrome loads the extension from it.
 The shortcut can be changed in `chrome://extensions/shortcuts`.
 
