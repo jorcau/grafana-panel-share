@@ -53,7 +53,7 @@ The purpose of the extension is to place the panel screenshot and its link in th
 ## Assets to provide
 
 - Store icon: icons/icon128.png
-- Screenshot: store/screenshot-1280x800.jpg
+- Screenshots: store/screenshot-1280x800.jpg, store/screenshot-slack-1280x800.jpg
 
 ## Distribution
 
