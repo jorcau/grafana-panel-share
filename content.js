@@ -29,6 +29,17 @@
     return legacy ? legacy.dataset.panelid : null;
   }
 
+  function shareLabel(panel) {
+    const sel = '[data-testid^="data-testid Panel header"]';
+    const header = panel.matches(sel) ? panel : panel.querySelector(sel) || panel.closest(sel);
+    const title =
+      header?.getAttribute('data-testid').replace('data-testid Panel header', '').trim() ||
+      panel.querySelector('h2, .panel-title')?.textContent.trim();
+    // Tab title looks like "Dashboard - Folder - Dashboards - Grafana"
+    const dashboard = document.title.split(' - ')[0].trim();
+    return [dashboard, title].filter(Boolean).join(' / ');
+  }
+
   function visibleRect(el) {
     const r = el.getBoundingClientRect();
     const x = Math.max(0, r.left);
@@ -75,12 +86,16 @@
   async function share(panel) {
     toastEl?.remove();
     const link = shortLink(panelKey(panel));
+    const label = shareLabel(panel);
     // Promises are passed to ClipboardItem so the write starts inside the key event,
     // while the user activation is still valid.
     await navigator.clipboard.write([
       new ClipboardItem({
         'image/png': screenshot(visibleRect(panel)),
         'text/plain': link.then((url) => new Blob([url], { type: 'text/plain' })),
+        'text/html': link.then(
+          (url) => new Blob([GrafanaPanelShare.linkHtml(url, label)], { type: 'text/html' })
+        ),
       }),
     ]);
     toast('Screenshot and link copied');

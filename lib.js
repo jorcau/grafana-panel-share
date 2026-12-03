@@ -84,7 +84,14 @@
     return [...MODIFIERS.filter(([k]) => sc[k]).map(([, label]) => label), key].join('+');
   }
 
+  function linkHtml(url, label) {
+    const esc = (v) =>
+      v.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+    return `<a href="${esc(url)}">${esc(label || url)}</a>`;
+  }
+
   const api = {
+    linkHtml,
     resolveTime,
     buildSharePath,
     isAllowedOrigin,

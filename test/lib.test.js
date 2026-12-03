@@ -1,6 +1,6 @@
 const test = require('node:test');
 const assert = require('node:assert');
-const { resolveTime, buildSharePath, isAllowedOrigin, matchesShortcut, formatShortcut, DEFAULT_SHORTCUT } = require('../lib.js');
+const { linkHtml, resolveTime, buildSharePath, isAllowedOrigin, matchesShortcut, formatShortcut, DEFAULT_SHORTCUT } = require('../lib.js');
 
 const now = new Date(2026, 11, 3, 14, 30, 45, 500);
 
@@ -56,4 +56,12 @@ test('matches and formats the shortcut', () => {
   assert.equal(matchesShortcut({ ...press, altKey: true }, DEFAULT_SHORTCUT), false);
   assert.equal(matchesShortcut({ ...press, code: 'KeyS' }, DEFAULT_SHORTCUT), false);
   assert.equal(formatShortcut(DEFAULT_SHORTCUT), 'Cmd+C');
+});
+
+test('builds an escaped html link', () => {
+  assert.equal(
+    linkHtml('https://grafana.example.com/goto/a?b=1&c=2', 'Dash / CPU <5m>'),
+    '<a href="https://grafana.example.com/goto/a?b=1&amp;c=2">Dash / CPU &lt;5m&gt;</a>'
+  );
+  assert.equal(linkHtml('https://x.test/a', ''), '<a href="https://x.test/a">https://x.test/a</a>');
 });
