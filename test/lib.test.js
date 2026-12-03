@@ -1,6 +1,6 @@
 const test = require('node:test');
 const assert = require('node:assert');
-const { resolveTime, buildSharePath, isAllowedOrigin } = require('../lib.js');
+const { resolveTime, buildSharePath, isAllowedOrigin, matchesShortcut, formatShortcut, DEFAULT_SHORTCUT } = require('../lib.js');
 
 const now = new Date(2026, 11, 3, 14, 30, 45, 500);
 
@@ -48,4 +48,12 @@ test('matches configured grafana origins', () => {
   const urls = ['https://grafana.example.com/', 'not a url'];
   assert.equal(isAllowedOrigin(urls, 'https://grafana.example.com'), true);
   assert.equal(isAllowedOrigin(urls, 'https://other.grafana.net'), false);
+});
+
+test('matches and formats the shortcut', () => {
+  const press = { code: 'KeyG', altKey: true, shiftKey: true, ctrlKey: false, metaKey: false };
+  assert.equal(matchesShortcut(press, DEFAULT_SHORTCUT), true);
+  assert.equal(matchesShortcut({ ...press, metaKey: true }, DEFAULT_SHORTCUT), false);
+  assert.equal(matchesShortcut({ ...press, code: 'KeyS' }, DEFAULT_SHORTCUT), false);
+  assert.equal(formatShortcut(DEFAULT_SHORTCUT), 'Alt+Shift+G');
 });

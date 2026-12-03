@@ -71,7 +71,28 @@
     });
   }
 
-  const api = { resolveTime, buildSharePath, isAllowedOrigin, DEFAULT_URLS };
+  // Matched on the physical key (code) since Alt changes the character on macOS
+  const DEFAULT_SHORTCUT = { code: 'KeyG', altKey: true, shiftKey: true, ctrlKey: false, metaKey: false };
+  const MODIFIERS = [['ctrlKey', 'Ctrl'], ['altKey', 'Alt'], ['shiftKey', 'Shift'], ['metaKey', 'Cmd']];
+
+  function matchesShortcut(e, sc) {
+    return e.code === sc.code && MODIFIERS.every(([k]) => Boolean(e[k]) === Boolean(sc[k]));
+  }
+
+  function formatShortcut(sc) {
+    const key = sc.code.replace(/^(Key|Digit)/, '');
+    return [...MODIFIERS.filter(([k]) => sc[k]).map(([, label]) => label), key].join('+');
+  }
+
+  const api = {
+    resolveTime,
+    buildSharePath,
+    isAllowedOrigin,
+    matchesShortcut,
+    formatShortcut,
+    DEFAULT_URLS,
+    DEFAULT_SHORTCUT,
+  };
   if (typeof module !== 'undefined') module.exports = api;
   else globalThis.GrafanaPanelShare = api;
 })();

@@ -1,8 +1,4 @@
 (() => {
-  // Alt+Shift+S. Matched on the physical key since Alt changes the character on macOS.
-  const isShortcut = (e) =>
-    e.altKey && e.shiftKey && !e.ctrlKey && !e.metaKey && e.code === 'KeyS';
-
   const PANEL_SELECTOR = [
     'section[data-testid^="data-testid Panel header"]',
     '.panel-container',
@@ -100,7 +96,7 @@
   }
 
   function onKeydown(e) {
-    if (!isShortcut(e) || e.repeat) return;
+    if (!matchesShortcut(e, shortcut) || e.repeat) return;
     const hovered = [...document.querySelectorAll(':hover')].pop();
     const panel = hovered?.closest(PANEL_SELECTOR);
     if (!panel) return;
@@ -109,9 +105,11 @@
     share(panel).catch((err) => toast(`Panel share failed: ${err.message}`, true));
   }
 
-  const { DEFAULT_URLS, isAllowedOrigin } = GrafanaPanelShare;
-  chrome.storage.sync.get({ grafanaUrls: DEFAULT_URLS }).then(({ grafanaUrls }) => {
-    if (isAllowedOrigin(grafanaUrls, location.origin)) {
+  const { DEFAULT_URLS, DEFAULT_SHORTCUT, isAllowedOrigin, matchesShortcut } = GrafanaPanelShare;
+  let shortcut = DEFAULT_SHORTCUT;
+  chrome.storage.sync.get({ grafanaUrls: DEFAULT_URLS, shortcut: DEFAULT_SHORTCUT }).then((cfg) => {
+    shortcut = cfg.shortcut;
+    if (isAllowedOrigin(cfg.grafanaUrls, location.origin)) {
       window.addEventListener('keydown', onKeydown, true);
     }
   });
